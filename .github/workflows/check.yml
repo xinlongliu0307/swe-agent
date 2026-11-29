@@ -1,0 +1,40 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run check
+      # Strings that must never be published are kept in a repository secret, so the list itself
+      # stays private. Only file names are printed when something matches.
+      - name: Neutrality check
+        env:
+          PATTERN: ${{ secrets.NEUTRALITY_PATTERN }}
+        run: |
+          if [ -z "$PATTERN" ]; then
+            echo "NEUTRALITY_PATTERN is not set; skipping."
+            exit 0
+          fi
+          if git grep -lIiP -e "$PATTERN" -- . ':(exclude)package-lock.json'; then
+            echo "::error::The files listed above contain a string that must not be published."
+            exit 1
+          fi
+          echo "No forbidden strings."
