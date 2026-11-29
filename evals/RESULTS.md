@@ -18,3 +18,4 @@
 | 2026-11-16 | qwen3.6:27b, SUITE v4 (0024, max-steps 40; 12 runs before an interruption + 6 rerun) | 18 | 18 (100%) | 0 | 22.3 | 14 |
 | 2026-11-17 | qwen3.6:27b, SUITE v4 ts-orders-stale-total only (0026) | 3 | 3 (100%) | 0 | 22.0 | 3 |
 | 2026-11-17 | qwen3.6:27b, SUITE v4 (0026, max-steps 40; 105 min) | 18 | 18 (100%) | 0 | 21.0 | 2 |
+| 2026-11-29 | qwen3.6:27b, SUITE v4, local run without tunnel (0026, max-steps 40; 103 min) | 18 | 18 (100%) | 0 | 20.1 | 2 |
